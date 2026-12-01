@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <!-- Osnovne postavke kodiranja znakova i prilagodbe zaslonu -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthini — Bliska iluzija i scenska čarolija</title>
+    <!-- Učitavanje Inter fonta za čistu i čitljivu tipografiju -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           Varijable boja i osnovni stilovi (tamna ugljenasto-crna i noćno-plava
+           atmosfera sa zlatno-brončanim naglascima, bez ikakvih slika lica)
+           ===================================================================== */
+        :root {
+            --bg-charcoal: #07090e;
+            --bg-nocturnal: #0b1120;
+            --surface-1: rgba(14, 20, 36, 0.84);
+            --surface-2: rgba(20, 28, 48, 0.92);
+            --surface-3: rgba(26, 36, 61, 0.96);
+            --text-primary: #f3f5f9;
+            --text-secondary: #adb7cb;
+            --text-muted: #7c879e;
+            --gold: #d6ae66;
+            --bronze: #9e7437;
+            --gold-glow: rgba(214, 174, 102, 0.16);
+            --border-subtle: rgba(214, 174, 102, 0.18);
+            --border-strong: rgba(214, 174, 102, 0.38);
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-charcoal);
+            background-image:
+                radial-gradient(ellipse 85% 55% at 80% 5%, rgba(28, 45, 82, 0.48), transparent 60%),
+                radial-gradient(ellipse 70% 50% at 15% 15%, rgba(158, 116, 55, 0.11), transparent 55%),
+                linear-gradient(180deg, var(--bg-charcoal) 0%, var(--bg-nocturnal) 50%, var(--bg-charcoal) 100%);
+            color: var(--text-primary);
+            line-height: 1.72;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Gumbovi i poveznice */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+            color: #07090e;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid rgba(255, 224, 163, 0.4);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(214, 174, 102, 0.18);
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: var(--radius-md);
+            background: var(--surface-2);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-dark:hover {
+            background: var(--surface-3);
+            border-color: var(--gold);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        /* =====================================================================
+           Zaglavlje
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            backdrop-filter: blur(14px);
+            background: rgba(7, 9, 14, 0.84);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 76px;
+            flex-wrap: wrap;
+        }
+
+        .brand-box {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .brand-tag {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .header-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+            color: #07090e;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           Hero sekcija i vizuali igraćih karata
+           ===================================================================== */
+        .hero {
+            padding: 72px 0 64px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 42px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.15rem, 4.6vw, 3.55rem);
+            line-height: 1.14;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+        }
+
+        .hero-lead {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            max-width: 58ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .status-text {
+            margin-top: 12px;
+            min-height: 22px;
+            font-size: 0.88rem;
+            color: var(--gold);
+        }
+
+        .cards-showcase {
+            position: relative;
+            min-height: 340px;
+            border-radius: var(--radius-lg);
+            background:
+                radial-gradient(circle at 50% 45%, rgba(214, 174, 102, 0.14), transparent 65%),
+                linear-gradient(155deg, var(--surface-1) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            overflow: hidden;
+        }
+
+        .tarot-card {
+            width: 148px;
+            height: 220px;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+            transition: transform 0.35s ease;
+        }
+
+        .tarot-card.back {
+            background: linear-gradient(145deg, #16223d 0%, #0d1322 100%);
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            transform: rotate(-12deg) translateX(-26px) translateY(8px);
+            position: relative;
+        }
+
+        .tarot-card.back::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(214, 174, 102, 0.38);
+            border-radius: 8px;
+        }
+
+        .tarot-card.front {
+            background: linear-gradient(165deg, #f5efe2 0%, #e7dcc4 100%);
+            color: #131722;
+            border: 1px solid rgba(214, 174, 102, 0.55);
+            transform: rotate(8deg) translateX(24px) translateY(-6px);
+            z-index: 2;
+        }
+
+        .cards-showcase:hover .tarot-card.back {
+            transform: rotate(-17deg) translateX(-40px) translateY(10px);
+        }
+
+        .cards-showcase:hover .tarot-card.front {
+            transform: rotate(12deg) translateX(38px) translateY(-10px);
+        }
+
+        .card-pip-corner {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .card-pip-corner.bottom {
+            transform: rotate(180deg);
+        }
+
+        .card-pip-center {
+            text-align: center;
+            font-size: 2.75rem;
+            line-height: 1;
+        }
+
+        .bronze-suit {
+            color: #8c5828;
+        }
+
+        /* =====================================================================
+           Sekcije i mreže
+           ===================================================================== */
+        .page-section {
+            padding: 68px 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            max-width: 640px;
+            margin-bottom: 36px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* (1) Četiri glavna područja rada sa simboličnom SVG ilustracijom rekvizita */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .area-card {
+            background: linear-gradient(160deg, var(--surface-1) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .area-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .prop-stage {
+            height: 158px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(214, 174, 102, 0.12), transparent 68%),
+                rgba(8, 12, 22, 0.72);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .prop-stage svg {
+            width: 100%;
+            max-width: 240px;
+            height: 124px;
+        }
+
+        .area-body {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .area-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .area-body p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* (2) Traka simbola karata */
+        .suits-strip {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .suit-tile {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .suit-glyph {
+            display: block;
+            font-size: 1.65rem;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .suit-tile strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .suit-tile span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* (3) Priče */
+        .stories-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .story-card {
+            background: linear-gradient(155deg, var(--surface-1) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .story-card.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+            border-color: var(--border-strong);
+        }
+
+        .story-card h3 {
+            font-size: 1.32rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .story-card p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        .story-card p + p {
+            margin-top: 12px;
+        }
+
+        .story-card p:first-of-type {
+            color: var(--text-primary);
+        }
+
+        /* (4) Dinamika večeri / nastupa */
+        .evening-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .evening-step {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .step-badge {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--gold-glow);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .evening-step h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .evening-step p {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+        }
+
+        /* (5) Jedina kontakt sekcija — 0955235639 */
+        .contact-panel {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(214, 174, 102, 0.14), transparent 65%),
+                linear-gradient(155deg, var(--surface-1) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 44px 26px;
+            text-align: center;
+        }
+
+        .contact-panel h2 {
+            font-size: clamp(1.55rem, 3vw, 2.15rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .contact-panel p {
+            color: var(--text-secondary);
+            max-width: 52ch;
+            margin: 0 auto;
+        }
+
+        .phone-display {
+            display: inline-block;
+            margin: 22px 0 24px;
+            font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 26px 0 42px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .footer-inner a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Prilagodba manjim zaslonima */
+        @media (max-width: 860px) {
+            .hero-grid,
+            .areas-grid,
+            .stories-layout,
+            .evening-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .suits-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Zaglavlje stranice -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand-box">
+                <span class="brand-name">Monthini</span>
+                <span class="brand-tag">Bliska iluzija i scenska čarolija</span>
+            </a>
+
+            <nav class="nav-menu" aria-label="Izbornik sekcija">
+                <a href="#podrucja">Područja rada</a>
+                <a href="#price">Priče</a>
+                <a href="#dinamika">Dinamika večeri</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+
+            <a href="tel:0955235639" class="header-call" aria-label="Nazovi 0955235639">
+                <span>0955235639</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero sekcija s vizualom igraćih karata -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Bliska iluzija i scenska čarolija</span>
+                    <h1>Kad tišina kaže više od svake riječi.</h1>
+                    <p class="hero-lead">
+                        Monthini spaja blisku <em>close-up</em> magiju, kazališne predstave, snimanje videa
+                        i nastupe za privatne evente — u tamnoj, fokusiranoj atmosferi gdje granica između
+                        očekivanog i nemogućeg nestaje pred samim očima.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="tel:0955235639" class="btn-gold">Nazovi 0955235639</a>
+                        <button type="button" id="copyTopBtn" class="btn-dark">Kopiraj broj</button>
+                    </div>
+                    <div id="statusTop" class="status-text" role="status" aria-live="polite"></div>
+                </div>
+
+                <!-- Vizual igraćih karata (bez prikaza lica) -->
+                <div class="cards-showcase" aria-label="Vizual igraćih karata">
+                    <div class="tarot-card back" aria-hidden="true">
+                        <span class="card-pip-corner">✦</span>
+                        <div class="card-pip-center">◈</div>
+                        <span class="card-pip-corner bottom">✦</span>
+                    </div>
+                    <div class="tarot-card front" aria-hidden="true">
+                        <span class="card-pip-corner bronze-suit">A<br>♠</span>
+                        <div class="card-pip-center bronze-suit">♠</div>
+                        <span class="card-pip-corner bottom bronze-suit">A<br>♠</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- (1) Četiri glavna područja rada sa simboličnom SVG ilustracijom rekvizita -->
+        <section id="podrucja" class="page-section" aria-labelledby="podrucja-naslov">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Područja rada</span>
+                    <h2 id="podrucja-naslov">Četiri oblika bliske i scenske iluzije.</h2>
+                    <p>
+                        Svaki rekvizit, pokret i svjetlo imaju svoju ulogu — od prvog šapata za stolom do konačnog preokreta.
+                    </p>
+                </div>
+
+                <div class="areas-grid">
+                    <!-- 1. Close-up magija: SVG ilustracija igraćih karata i novčića -->
+                    <article class="area-card">
+                        <div class="prop-stage">
+                            <svg viewBox="0 0 240 124" fill="none" role="img" aria-label="Simbolična ilustracija igraćih karata i novčića">
+                                <g transform="translate(88, 62) rotate(-12)">
+                                    <rect x="-26" y="-38" width="52" height="76" rx="6" fill="#131c31" stroke="#d6ae66" stroke-width="1.8"/>
+                                    <text x="-18" y="-21" fill="#d6ae66" font-size="11" font-weight="700" font-family="Inter, sans-serif">A</text>
+                                    <path d="M0 -8 C-7 -16 -16 -10 -16 -2 C-16 5 -7 10 0 17 C7 10 16 5 16 -2 C16 -10 7 -16 0 -8 Z" fill="#d6ae66"/>
+                                </g>
+                                <g transform="translate(124, 58) rotate(9)">
+                                    <rect x="-26" y="-38" width="52" height="76" rx="6" fill="#1b2742" stroke="#d6ae66" stroke-width="1.8"/>
+                                    <text x="-18" y="-21" fill="#f3f5f9" font-size="11" font-weight="700" font-family="Inter, sans-serif">K</text>
+                                    <polygon points="0,-11 10,1 0,13 -10,1" fill="#d6ae66"/>
+                                </g>
+                                <circle cx="168" cy="76" r="19" fill="#131c31" stroke="#d6ae66" stroke-width="1.8"/>
+                                <circle cx="168" cy="76" r="13" stroke="#9e7437" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            </svg>
+                        </div>
+                        <div class="area-body">
+                            <h3>Close-up magija</h3>
+                            <p>
+                                Izvedbe izbliza s kartama, novčićima i sitnim predmetima neposredno pred gledateljima — bez pozornice,
+                                na svega nekoliko centimetara od pogleda koji pokušava uhvatiti promjenu.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 2. Kazališne predstave: SVG ilustracija kazališne zavjese i scenskih snopova -->
+                    <article class="area-card">
+                        <div class="prop-stage">
+                            <svg viewBox="0 0 240 124" fill="none" role="img" aria-label="Simbolična ilustracija kazališne zavjese i svjetla">
+                                <polygon points="84,18 102,18 122,104 64,104" fill="rgba(214, 174, 102, 0.14)"/>
+                                <polygon points="140,18 158,18 178,104 120,104" fill="rgba(214, 174, 102, 0.14)"/>
+                                <rect x="82" y="12" width="22" height="8" rx="2" fill="#d6ae66"/>
+                                <rect x="138" y="12" width="22" height="8" rx="2" fill="#d6ae66"/>
+                                <path d="M38 22 H72 C68 54 74 82 62 104 H38 Z" fill="#17223b" stroke="#d6ae66" stroke-width="1.6"/>
+                                <path d="M202 22 H168 C172 54 166 82 178 104 H202 Z" fill="#17223b" stroke="#d6ae66" stroke-width="1.6"/>
+                                <line x1="38" y1="104" x2="202" y2="104" stroke="#d6ae66" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="area-body">
+                            <h3>Kazališne predstave</h3>
+                            <p>
+                                Scenske izvedbe oblikovane oko kontrasta mraka i svjetla, napetog ritma i tišine koja prethodi
+                                naglom preokretu pred cijelom dvoranom.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 3. Snimanje videa: SVG ilustracija kamere i filmske klape -->
+                    <article class="area-card">
+                        <div class="prop-stage">
+                            <svg viewBox="0 0 240 124" fill="none" role="img" aria-label="Simbolična ilustracija kamere i filmske klape">
+                                <rect x="48" y="42" width="84" height="54" rx="7" fill="#131c31" stroke="#d6ae66" stroke-width="1.8"/>
+                                <rect x="132" y="55" width="16" height="28" rx="2.5" fill="#1b2742" stroke="#d6ae66" stroke-width="1.6"/>
+                                <circle cx="156" cy="69" r="11" fill="#0d1322" stroke="#d6ae66" stroke-width="1.8"/>
+                                <circle cx="156" cy="69" r="4" fill="#d6ae66"/>
+                                <g transform="translate(184, 44) rotate(12)">
+                                    <rect x="-18" y="-10" width="36" height="26" rx="3" fill="#131c31" stroke="#d6ae66" stroke-width="1.6"/>
+                                    <rect x="-18" y="-17" width="36" height="8" rx="2" fill="#d6ae66"/>
+                                    <line x1="-8" y1="-17" x2="-3" y2="-9" stroke="#07090e" stroke-width="1.8"/>
+                                    <line x1="4" y1="-17" x2="9" y2="-9" stroke="#07090e" stroke-width="1.8"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="area-body">
+                            <h3>Snimanje videa</h3>
+                            <p>
+                                Kratki, oštri i nepredvidivi videozapisi za zabavu — snimljeni s jasnim kadrom, bez skrivenih rezova
+                                i uz stvarne reakcije koje ostaju u pamćenju.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 4. Privatni eventi: SVG ilustracija čaše i zagonetnog prstena -->
+                    <article class="area-card">
+                        <div class="prop-stage">
+                            <svg viewBox="0 0 240 124" fill="none" role="img" aria-label="Simbolična ilustracija čaše i prstena">
+                                <path d="M78 34 H116 L111 67 C109 76 103 81 97 81 C91 81 85 76 83 67 Z" fill="#131c31" stroke="#d6ae66" stroke-width="1.8"/>
+                                <line x1="97" y1="81" x2="97" y2="102" stroke="#d6ae66" stroke-width="1.8"/>
+                                <line x1="82" y1="102" x2="112" y2="102" stroke="#d6ae66" stroke-width="1.8"/>
+                                <circle cx="146" cy="78" r="16" stroke="#d6ae66" stroke-width="2"/>
+                                <polygon points="146,53 152,60 146,65 140,60" fill="#1b2742" stroke="#d6ae66" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="area-body">
+                            <h3>Privatni eventi</h3>
+                            <p>
+                                Nastupi za rođendane, obljetnice i zatvorena okupljanja — prilagođeni atmosferi večeri tako da gosti
+                                dobiju zajednički trenutak čuđenja i razgovora.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- (2) Dodatni simboli igraćih karata -->
+                <div class="suits-strip" aria-label="Simboli karata i elementi izvedbe">
+                    <div class="suit-tile">
+                        <span class="suit-glyph">♠</span>
+                        <strong>Pažnja</strong>
+                        <span>Gdje pogled traži, tamo često kasni</span>
+                    </div>
+                    <div class="suit-tile">
+                        <span class="suit-glyph">♥</span>
+                        <strong>Blizina</strong>
+                        <span>Bez distance prema onima koji gledaju</span>
+                    </div>
+                    <div class="suit-tile">
+                        <span class="suit-glyph">♦</span>
+                        <strong>Tišina</strong>
+                        <span>Pauza u kojoj se gradi napetost</span>
+                    </div>
+                    <div class="suit-tile">
+                        <span class="suit-glyph">♣</span>
+                        <strong>Preokret</strong>
+                        <span>Trenutak kad se slika izokrene</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- (3) Priče o godinama učenja, misteriji iz djetinjstva, pažnji, tišini i preokretu -->
+        <section id="price" class="page-section" aria-labelledby="price-naslov">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Priče iza iluzije</span>
+                    <h2 id="price-naslov">Godine učenja i tišina prije preokreta.</h2>
+                    <p>
+                        Iza svakog naizgled laganog pokreta stoje sati ponavljanja, strpljenja i promatranja onoga što ljudski um previdi.
+                    </p>
+                </div>
+
+                <div class="stories-layout">
+                    <article class="story-card featured">
+                        <span class="eyebrow">Misterija iz djetinjstva postaje stvarnost</span>
+                        <h3>Ono što je nekad bilo zagonetka u mraku sobe sada stoji pred očima.</h3>
+                        <p>
+                            Sve počinje davno — u onim godinama kad dijete prvi put gleda nešto što ne zna objasniti i ne želi
+                            da mu se odmah razjasni, jer u tom nepoznatom leži čisti osjećaj čuđenja.
+                        </p>
+                        <p>
+                            Godine koje su uslijedile nisu bile potraga za prečacima ni brzim trikovima, nego za strpljenjem:
+                            stotine ponavljanja istog pokreta dok prsti ne postanu tihi i precizni, proučavanje načina na koji
+                            pažnja lutajućim pogledom preskače ključni detalj te učenje kako zadržati mir kad svi traže trag.
+                        </p>
+                        <p>
+                            Trikovi sami po sebi su tek obris zanata. Tek kad iza njih stoje godine učenja, kontrola ritma i
+                            sigurna ruka, misterija iz djetinjstva prestaje biti samo uspomena i postaje stvarnost u trenutku
+                            kad se pred gledateljem dogodi nemoguće.
+                        </p>
+                    </article>
+
+                    <article class="story-card">
+                        <span class="eyebrow">Pažnja i skretanje pogleda</span>
+                        <h3>Ono što vidiš nije uvijek ono što se dogodilo.</h3>
+                        <p>
+                            Ljudi rijetko promaše detalj zato što su nepažljivi — češće promaše zato što su uvjereni da već
+                            znaju što će uslijediti. Dovoljan je kratak pomak pažnje ili promjena naglaska da ono što je
+                            maloprije bilo sigurno postane neuhvatljivo.
+                        </p>
+                        <p>
+                            Prava promjena gotovo se nikad ne događa u trenu kad oko misli da kontrolira prizor, nego u
+                            djeliću sekunde kad je povjerenje već položeno na pogrešno mjesto.
+                        </p>
+                    </article>
+
+                    <article class="story-card">
+                        <span class="eyebrow">Tišina i preokret</span>
+                        <h3>Trenutak kad prostor zastane prije nego što se sve promijeni.</h3>
+                        <p>
+                            U iluziji tišina nije praznina — ona je zategnuta nit. Kad se u prostoriji spusti tišina i
+                            nitko ne trepće, svaki pokret dobiva težinu, a svaka karta ili novčić u ruci postaje središte
+                            cijelog svijeta.
+                        </p>
+                        <p>
+                            A onda dolazi preokret: kratak, jasan i neočekivan, taman toliko oštar da ostavi osmijeh,
+                            pitanja i tiho uvjerenje da se upravo dogodilo nešto što se ne može ponoviti na isti način.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- (4) Dinamika večeri / nastupa -->
+        <section id="dinamika" class="page-section" aria-labelledby="dinamika-naslov">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Dinamika večeri / nastupa</span>
+                    <h2 id="dinamika-naslov">Kako teče večer od prvog kontakta do završnog dojma.</h2>
+                    <p>
+                        Svaki nastup prati prirodan tok prostora i raspoloženja — bez forsiranja i bez suvišne buke.
+                    </p>
+                </div>
+
+                <div class="evening-grid">
+                    <div class="evening-step">
+                        <span class="step-badge">I. DIO — ULAZ I BLIZINA</span>
+                        <h3>Opuštanje prostora i prvi dodir</h3>
+                        <p>
+                            Večer započinje nenametljivo: razgovor, upoznavanje sa stolom ili publikom i prvi bliski
+                            trenutci koji razbijaju distancu i bude znatiželju.
+                        </p>
+                    </div>
+
+                    <div class="evening-step">
+                        <span class="step-badge">II. DIO — GRADNJA NAPETOSTI</span>
+                        <h3>Fokus, ritam i uključivanje gledatelja</h3>
+                        <p>
+                            Kako pažnja raste, tempo se prilagođava prostoriji. Gledatelji drže karte, novčiće ili predmete
+                            i izbliza prate svaki korak priče.
+                        </p>
+                    </div>
+
+                    <div class="evening-step">
+                        <span class="step-badge">III. DIO — PREOKRET I ODJEK</span>
+                        <h3>Vrhunac čuđenja i razgovor koji ostaje</h3>
+                        <p>
+                            Nakon iznenadnog preokreta ostaje energija u prostoriji — smijeh, nevjerica i prepričavanje
+                            detalja koji se još dugo vrte u glavi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- (5) Jedina opcija kontakta — 0955235639 -->
+        <section id="kontakt" class="page-section" aria-labelledby="kontakt-naslov">
+            <div class="container">
+                <div class="contact-panel">
+                    <span class="eyebrow">Jedini kontakt</span>
+                    <h2 id="kontakt-naslov">Za dogovor nastupa, predstave ili privatnog eventa</h2>
+                    <p>
+                        Jedina opcija kontakta je izravan poziv na broj mobitela.
+                    </p>
+
+                    <a href="tel:0955235639" class="phone-display">0955235639</a>
+
+                    <div class="contact-buttons">
+                        <a href="tel:0955235639" class="btn-gold">Nazovi 0955235639</a>
+                        <button type="button" id="copyBottomBtn" class="btn-dark">Kopiraj 0955235639</button>
+                    </div>
+
+                    <div id="statusBottom" class="status-text" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Podnožje stranice -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Monthini — Bliska iluzija i scenska čarolija</span>
+            <a href="tel:0955235639">0955235639</a>
+        </div>
+    </footer>
+
+    <script>
+        /* Kopiranje jedinog kontakt broja 0955235639 u međuspremnik */
+        (function () {
+            const PHONE_NUMBER = "0955235639";
+
+            function copyNumber(targetId) {
+                const statusEl = document.getElementById(targetId);
+                if (!statusEl) return;
+
+                function setMessage(text) {
+                    statusEl.textContent = text;
+                }
+
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(PHONE_NUMBER).then(
+                        function () {
+                            setMessage("Broj 0955235639 je kopiran.");
+                        },
+                        function () {
+                            fallbackCopy(PHONE_NUMBER, setMessage);
+                        }
+                    );
+                } else {
+                    fallbackCopy(PHONE_NUMBER, setMessage);
+                }
+            }
+
+            function fallbackCopy(value, setMessage) {
+                try {
+                    const tempInput = document.createElement("input");
+                    tempInput.type = "text";
+                    tempInput.value = value;
+                    tempInput.setAttribute("readonly", "");
+                    tempInput.style.position = "fixed";
+                    tempInput.style.left = "-9999px";
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    const ok = document.execCommand("copy");
+                    document.body.removeChild(tempInput);
+                    setMessage(ok ? "Broj 0955235639 je kopiran." : "Broj za poziv: 0955235639");
+                } catch (err) {
+                    setMessage("Broj za poziv: 0955235639");
+                }
+            }
+
+            const topBtn = document.getElementById("copyTopBtn");
+            const bottomBtn = document.getElementById("copyBottomBtn");
+
+            if (topBtn) {
+                topBtn.addEventListener("click", function () {
+                    copyNumber("statusTop");
+                });
+            }
+
+            if (bottomBtn) {
+                bottomBtn.addEventListener("click", function () {
+                    copyNumber("statusBottom");
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
